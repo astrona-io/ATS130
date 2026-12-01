@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats130-010-01
+course_id: ATS130
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: What Is Version Control?
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats130-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a repository.
+  source_readings:
+  - sections/section-010/module-10/course-010-snapshots-not-copies.md
+  prompt: Which description matches a Git repository?
+  options:
+  - id: a
+    text: A project folder whose history Git records in a hidden `.git` folder.
+    explanation: Correct. The files sit in the folder, and `.git` holds every saved version and the notes about them.
+  - id: b
+    text: One saved snapshot of the project with an author, a date and a message.
+    explanation: That is a commit. A repository holds many commits.
+  - id: c
+    text: Another copy of the project on a server that you send commits to.
+    explanation: That is a remote. A remote is itself a repository, but the word names the other copy.
+  - id: d
+    text: A website where a team reviews changes.
+    explanation: That describes a hosting service with pull requests, not a repository.
+  correct_option: a
+  explanation: A repository is the project folder together with its `.git` folder, which stores the whole history.
+- id: ats130-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a commit.
+  source_readings:
+  - sections/section-010/module-10/course-010-snapshots-not-copies.md
+  prompt: Which description matches a commit?
+  options:
+  - id: a
+    text: A copy of the repository on another computer.
+    explanation: That is a clone or a remote, not a commit.
+  - id: b
+    text: A snapshot of every file in the project at one moment, with an author, a date and a message.
+    explanation: Correct. A commit stores the full state of the project and the note that explains the change.
+  - id: c
+    text: A list of only the lines that changed in one file.
+    explanation: Git stores snapshots. It shows changed lines by comparing two snapshots.
+  - id: d
+    text: The name of the server that stores the project.
+    explanation: A server name belongs to a remote address, not to a commit.
+  correct_option: b
+  explanation: Each commit is a full snapshot of the project plus its author, date and message.
+- id: ats130-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a remote.
+  source_readings:
+  - sections/section-010/module-10/course-020-local-and-distributed.md
+  prompt: Which description matches a remote?
+  options:
+  - id: a
+    text: The hidden folder inside a project that holds its history.
+    explanation: That is the `.git` folder of the local repository.
+  - id: b
+    text: The newest commit of a project.
+    explanation: The newest commit has no special name of that kind; a remote is a repository.
+  - id: c
+    text: Another copy of the repository, known by a name such as `origin`, that you exchange commits with.
+    explanation: Correct. A remote is usually a repository on a server.
+  - id: d
+    text: A program that installs Git.
+    explanation: Installers have nothing to do with remotes.
+  correct_option: c
+  explanation: A remote is another copy of the same repository that your repository knows by name. `git clone` names it `origin`.
+- id: ats130-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why snapshots with metadata beat file copies.
+  source_readings:
+  - sections/section-010/module-10/course-010-snapshots-not-copies.md
+  prompt: A folder holds `plan.md`, `plan-old.md` and `plan-final.md`. Which question can a Git history answer that these copies cannot?
+  options:
+  - id: a
+    text: How large the newest file is.
+    explanation: Any file manager shows the size of a file.
+  - id: b
+    text: Which file is newest by its modification time.
+    explanation: The operating system already records modification times.
+  - id: c
+    text: Who made each change, when, and why.
+    explanation: Correct. Each commit stores its author, its date and a message that explains the change.
+  - id: d
+    text: Which program created the file.
+    explanation: Git does not record which program wrote a file.
+  correct_option: c
+  explanation: File copies carry no author or reason. A commit records both, together with the date.
+- id: ats130-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what makes Git a distributed version control system.
+  source_readings:
+  - sections/section-010/module-10/course-020-local-and-distributed.md
+  prompt: Why is Git called a distributed version control system?
+  options:
+  - id: a
+    text: It sends every commit to all team members by itself.
+    explanation: Git never sends commits by itself. A commit stays local until you push it.
+  - id: b
+    text: Every clone is a full repository with the whole history.
+    explanation: Correct. Each computer has a complete copy, so most commands work without a server.
+  - id: c
+    text: It splits each file into pieces stored on different servers.
+    explanation: Git does not spread files over servers.
+  - id: d
+    text: It needs one central server for every command.
+    explanation: That describes centralised version control. Most Git commands work offline.
+  correct_option: b
+  explanation: In Git, every clone holds the whole history. In centralised version control, only the server does.
+- id: ats130-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell Git apart from a hosting service.
+  source_readings:
+  - sections/section-010/module-10/course-030-git-is-not-github.md
+  prompt: Which statement about Git and GitHub is true?
+  options:
+  - id: a
+    text: Git and GitHub are two names for the same program.
+    explanation: Git is a program; GitHub is a website that hosts Git repositories.
+  - id: b
+    text: You need a GitHub account to make a commit.
+    explanation: Git works without any account. Commits are made on your own computer.
+  - id: c
+    text: Git is a program on your computer; GitHub is a hosting service that stores repositories and adds features such as pull requests.
+    explanation: Correct. The hosting service keeps a shared copy and adds a website, accounts and pull requests.
+  - id: d
+    text: GitHub is the only place where Git repositories can live.
+    explanation: Repositories live on every computer that has a clone, and on any hosting service such as GitLab or Gitea.
+  correct_option: c
+  explanation: Git is the version control program. GitHub, GitLab, Bitbucket and Gitea are hosting services built around it.
+- id: ats130-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Identify which Git commands talk to a remote.
+  source_readings:
+  - sections/section-010/module-10/course-030-git-is-not-github.md
+  prompt: You made a commit on a train without a network connection. Your team cannot see it on the hosting service yet. What is missing?
+  options:
+  - id: a
+    text: The commit failed because there was no network.
+    explanation: Committing works offline; it only changes your local repository.
+  - id: b
+    text: You still need to send the commit with `git push`.
+    explanation: Correct. Only push sends your commits to the remote.
+  - id: c
+    text: The hosting service needs to approve the commit first.
+    explanation: The service cannot see the commit at all until you push it.
+  - id: d
+    text: You need to run `git log` to upload it.
+    explanation: '`git log` only reads the local history.'
+  correct_option: b
+  explanation: A commit stays on your computer until `git push` sends it to a remote.
+- id: ats130-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what a commit ID is.
+  source_readings:
+  - sections/section-010/module-10/course-010-snapshots-not-copies.md
+  prompt: '`git log --oneline` prints `650b187 Set the launch window`. What is `650b187`?'
+  options:
+  - id: a
+    text: The number of the commit, counted from the first one.
+    explanation: Git does not number commits in order.
+  - id: b
+    text: The short form of the commit ID, a hash that Git computes from the content of the commit.
+    explanation: Correct. The full ID is 40 hexadecimal characters; the short form shows the first seven.
+  - id: c
+    text: The date of the commit, written in hexadecimal.
+    explanation: The date is stored separately and shown by `git log`.
+  - id: d
+    text: A password that protects the commit.
+    explanation: Commit IDs are not passwords.
+  correct_option: b
+  explanation: Git computes each commit ID from the commit's content, so the ID identifies that exact commit.

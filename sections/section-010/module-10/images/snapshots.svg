@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">Three commits, each a full snapshot</title>
+  <desc id="desc">The bridge repository has three commits. ae05030 holds flight-plan.md. 4c793af holds flight-plan.md and crew.md. 650b187 holds both files with the new launch window. Each commit points back to its parent, and HEAD points to the newest commit.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="30" y="60" width="220" height="150" rx="8"/>
+  <text class="code strong" x="45" y="85">ae05030</text>
+  <text x="45" y="107">Add the flight plan</text>
+  <rect class="ok" x="45" y="125" width="190" height="30" rx="4"/>
+  <text class="code" x="55" y="145">flight-plan.md</text>
+
+  <rect class="box" x="310" y="60" width="220" height="150" rx="8"/>
+  <text class="code strong" x="325" y="85">4c793af</text>
+  <text x="325" y="107">Add the crew list</text>
+  <rect class="box" x="325" y="125" width="190" height="30" rx="4"/>
+  <text class="code" x="335" y="145">flight-plan.md</text>
+  <rect class="ok" x="325" y="160" width="190" height="30" rx="4"/>
+  <text class="code" x="335" y="180">crew.md</text>
+
+  <rect class="box" x="590" y="60" width="220" height="150" rx="8"/>
+  <text class="code strong" x="605" y="85">650b187</text>
+  <text x="605" y="107">Set the launch window</text>
+  <rect class="ok" x="605" y="125" width="190" height="30" rx="4"/>
+  <text class="code" x="615" y="145">flight-plan.md</text>
+  <rect class="box" x="605" y="160" width="190" height="30" rx="4"/>
+  <text class="code" x="615" y="180">crew.md</text>
+
+  <path class="line" d="M310 135 H252" marker-end="url(#arrow)"/>
+  <text class="label" x="281" y="127" text-anchor="middle">parent</text>
+  <path class="line" d="M590 135 H532" marker-end="url(#arrow)"/>
+  <text class="label" x="561" y="127" text-anchor="middle">parent</text>
+  <rect class="ask" x="660" y="14" width="80" height="26" rx="4"/>
+  <text class="code strong" x="700" y="32" text-anchor="middle">HEAD</text>
+  <path class="line" d="M700 40 V58" marker-end="url(#arrow)"/>
+  <text class="label" x="30" y="240">Green: the file changed in this commit. Grey: unchanged, but still part of the snapshot.</text>
+</svg>

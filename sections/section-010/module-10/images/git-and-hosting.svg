@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Git on each computer, a hosting service in the middle</title>
+  <desc id="desc">Nova and Kai each run the Git program with a local repository. Both push commits to and fetch commits from one repository on a hosting service. The hosting service adds a website, accounts and pull requests, which are not part of Git.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="30" y="90" width="200" height="110" rx="8"/>
+  <text class="strong" x="130" y="116" text-anchor="middle">Nova's computer</text>
+  <text x="130" y="140" text-anchor="middle">Git program</text>
+  <rect class="ok" x="50" y="152" width="160" height="32" rx="4"/>
+  <text class="code" x="130" y="173" text-anchor="middle">bridge/.git</text>
+  <rect class="box" x="610" y="90" width="200" height="110" rx="8"/>
+  <text class="strong" x="710" y="116" text-anchor="middle">Kai's computer</text>
+  <text x="710" y="140" text-anchor="middle">Git program</text>
+  <rect class="ok" x="630" y="152" width="160" height="32" rx="4"/>
+  <text class="code" x="710" y="173" text-anchor="middle">bridge/.git</text>
+  <rect class="frame" x="300" y="30" width="240" height="230" rx="10"/>
+  <text class="strong" x="420" y="56" text-anchor="middle">Hosting service</text>
+  <rect class="ok" x="340" y="72" width="160" height="32" rx="4"/>
+  <text class="code" x="420" y="93" text-anchor="middle">bridge.git</text>
+  <rect class="ask" x="330" y="130" width="180" height="110" rx="6"/>
+  <text x="420" y="152" text-anchor="middle" class="strong">Extra features</text>
+  <text x="420" y="176" text-anchor="middle">website</text>
+  <text x="420" y="198" text-anchor="middle">accounts and permissions</text>
+  <text x="420" y="220" text-anchor="middle">pull requests</text>
+  <path class="line" d="M232 150 L338 92" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="line" d="M608 150 L502 92" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="label" x="420" y="282" text-anchor="middle">Arrows: push and fetch. Green: a Git repository. Yellow: not part of Git.</text>
+</svg>

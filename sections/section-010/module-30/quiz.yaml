@@ -1,0 +1,195 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats130-010-03
+course_id: ATS130
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Get Help From Git
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats130-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Open the full manual page of a command.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: Which command opens the full manual page of `git log`?
+  options:
+  - id: a
+    text: '`git log -h`'
+    explanation: That prints the short help. For `git log`, it is only the usage line.
+  - id: b
+    text: '`git help log`'
+    explanation: Correct. `git log --help` and `man git-log` open the same page.
+  - id: c
+    text: '`git log --manual`'
+    explanation: '`git log` has no such option.'
+  - id: d
+    text: '`git help -g log`'
+    explanation: '`-g` lists the concept guides; it does not open a command page.'
+  correct_option: b
+  explanation: '`git help <command>` opens the manual page of that command in the pager.'
+- id: ats130-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Move around in a manual page.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: You are reading a manual page in the pager. Which key searches the page for a word?
+  options:
+  - id: a
+    text: '`s`'
+    explanation: '`s` does not start a search in `less`.'
+  - id: b
+    text: '`q`'
+    explanation: '`q` quits the page.'
+  - id: c
+    text: '`/`'
+    explanation: Correct. Type `/`, the word and Enter; `n` jumps to the next match.
+  - id: d
+    text: '`Ctrl+F`'
+    explanation: In `less`, that moves one screen forward; it does not search.
+  correct_option: c
+  explanation: In the pager `less`, `/` searches forward, `n` and `N` move between matches, and `q` quits.
+- id: ats130-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Print the short option list of a command.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: You only need to remember the name of an option of `git status`. What is the quickest way?
+  options:
+  - id: a
+    text: '`git status -h`'
+    explanation: Correct. It prints one line per option straight to the terminal.
+  - id: b
+    text: '`git help -a`'
+    explanation: That lists every command, not the options of one.
+  - id: c
+    text: '`git status --list`'
+    explanation: '`git status` has no such option.'
+  - id: d
+    text: '`git help -g`'
+    explanation: That lists the concept guides.
+  correct_option: a
+  explanation: '`-h` after a command prints a short option list without opening a pager.'
+- id: ats130-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know when -h is not enough.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: '`git log -h` prints only one usage line. Where do you find the options of `git log`?'
+  options:
+  - id: a
+    text: In `git help -g`.
+    explanation: That lists guides, not command options.
+  - id: b
+    text: Nowhere offline; you need the website.
+    explanation: The manual page on your computer has them all.
+  - id: c
+    text: In the full manual page, `git help log`.
+    explanation: Correct. The `OPTIONS` section lists every option.
+  - id: d
+    text: In `git log --oneline -h`.
+    explanation: Adding another option does not change the short help.
+  correct_option: c
+  explanation: Some commands print only a usage line for `-h`. The full manual page always has the complete
+    option list.
+- id: ats130-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List the concept guides.
+  source_readings:
+  - sections/section-010/module-30/course-020-guides-for-ideas.md
+  prompt: Which command lists the guides, such as the tutorial and the glossary?
+  options:
+  - id: a
+    text: '`git help -a`'
+    explanation: That lists every command, grouped.
+  - id: b
+    text: '`git help -g`'
+    explanation: Correct. It prints the concept guides with a one-line description each.
+  - id: c
+    text: '`git guides`'
+    explanation: That is not a Git command.
+  - id: d
+    text: '`git help`'
+    explanation: With no name, it lists the most common commands.
+  correct_option: b
+  explanation: '`git help -g` lists the guides. Open one with `git help <guide>`.'
+- id: ats130-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose the right guide.
+  source_readings:
+  - sections/section-010/module-30/course-020-guides-for-ideas.md
+  prompt: A manual page uses the word "index", and you do not know what it means. Which guide do you open?
+  options:
+  - id: a
+    text: '`git help tutorial`'
+    explanation: The tutorial walks through a project; it does not define every word.
+  - id: b
+    text: '`git help everyday`'
+    explanation: That lists commands by role.
+  - id: c
+    text: '`git help glossary`'
+    explanation: Correct. The glossary defines Git's own words in alphabetical order.
+  - id: d
+    text: '`git help workflows`'
+    explanation: That describes ways for teams to work, not single words.
+  correct_option: c
+  explanation: The glossary is the place for Git's vocabulary. Search it with `/` like any page.
+- id: ats130-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Open a guide by its page name.
+  source_readings:
+  - sections/section-010/module-30/course-020-guides-for-ideas.md
+  prompt: Which command opens the same page as `git help glossary`?
+  options:
+  - id: a
+    text: '`git glossary`'
+    explanation: A guide is not a command; Git answers that `glossary` is not a git command.
+  - id: b
+    text: '`man glossary`'
+    explanation: The page name starts with `git`.
+  - id: c
+    text: '`man gitglossary`'
+    explanation: Correct. Guide pages are named `git` plus the guide name.
+  - id: d
+    text: '`git glossary --help`'
+    explanation: There is no `git glossary` command to ask for help.
+  correct_option: c
+  explanation: Guides are manual pages named `gittutorial`, `giteveryday`, `gitglossary` and so on. `git
+    help <guide>` adds the prefix for you.
+- id: ats130-010-03-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use an option found in the manual.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: Which command shows only the commits whose author name contains "Kai"?
+  options:
+  - id: a
+    text: '`git log -h Kai`'
+    explanation: '`-h` prints the short help and ignores the rest.'
+  - id: b
+    text: '`git log Kai`'
+    explanation: Git reads `Kai` as a branch or file name and fails.
+  - id: c
+    text: '`git status --author=Kai`'
+    explanation: '`git status` shows the working tree, not commits.'
+  - id: d
+    text: '`git log --author=Kai`'
+    explanation: Correct. `--author` keeps only commits whose author matches the pattern.
+  correct_option: d
+  explanation: The `git log` manual page lists `--author=<pattern>`, which limits the output to matching
+    authors.
