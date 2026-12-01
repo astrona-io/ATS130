@@ -126,7 +126,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: git-help
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find a git log option with the built-in help only and use it to print the history in
       a short form.
