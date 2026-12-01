@@ -1,0 +1,157 @@
+# Course manifest for ATS130 - Git Fundamentals: Getting Started (ATP025).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the official Git documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS130
+  title: 'Git Fundamentals: Getting Started'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Getting Started, the first
+    domain of Git Fundamentals: what version control is, how to install and set up Git, and
+    how to get help from Git itself.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Getting Started
+  description: What version control is, how to install and set up Git, and how to get help
+    from Git itself.
+  status: alpha
+  content:
+  - type: reading
+    title: Getting Started
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: What Is Version Control?
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Snapshots, Not File Copies
+    path: sections/section-010/module-10/course-010-snapshots-not-copies.md
+  - type: reading
+    title: Local And Distributed Version Control
+    path: sections/section-010/module-10/course-020-local-and-distributed.md
+  - type: reading
+    title: Git Is Not GitHub
+    path: sections/section-010/module-10/course-030-git-is-not-github.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: What Is Version Control?'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Install Git And Set It Up
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Install Git
+    path: sections/section-010/module-20/course-010-install-git.md
+  - type: reading
+    title: Tell Git Who You Are
+    path: sections/section-010/module-20/course-020-tell-git-who-you-are.md
+  - type: reading
+    title: Defaults And The Settings File
+    path: sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  - type: reading
+    title: Set Up Git For A New User — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Set Up Git For A New User
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-config
+    task_kind: build
+    learning_goals:
+    - Set a global Git identity and default branch, make a first commit and list the global
+      settings.
+    tags:
+    - git
+    - git-config
+    - first-commit
+    resources:
+    - name: git config
+      url: https://git-scm.com/docs/git-config
+    - name: git commit
+      url: https://git-scm.com/docs/git-commit
+  - type: reading
+    title: Set Up Git For A New User — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Install Git And Set It Up'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Get Help From Git
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Manual Pages And Short Help
+    path: sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  - type: reading
+    title: Guides For Ideas
+    path: sections/section-010/module-30/course-020-guides-for-ideas.md
+  - type: reading
+    title: Find A Log Option In The Built-In Help — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Find A Log Option In The Built-In Help
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-help
+    task_kind: investigate
+    learning_goals:
+    - Find a git log option with the built-in help only and use it to print the history in
+      a short form.
+    tags:
+    - git
+    - git-help
+    - git-log
+    resources:
+    - name: git help
+      url: https://git-scm.com/docs/git-help
+    - name: git log
+      url: https://git-scm.com/docs/git-log
+  - type: reading
+    title: Find A Log Option In The Built-In Help — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Get Help From Git'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 10
+    pass_score: 70

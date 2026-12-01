@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">The three levels of Git settings</title>
+  <desc id="desc">Three stacked boxes. System: the file /etc/gitconfig, option --system, for every user of the computer. Global: the file ~/.gitconfig, option --global, for your user. Local: the file .git/config, option --local, for one repository. An arrow down the side says the more specific level wins.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="30" y="30" width="560" height="70" rx="8"/>
+  <text class="strong" x="50" y="60">System</text>
+  <text class="code" x="180" y="60">/etc/gitconfig</text>
+  <text class="code" x="400" y="60">--system</text>
+  <text x="50" y="84">Every user of this computer</text>
+  <rect class="ok" x="30" y="125" width="560" height="70" rx="8"/>
+  <text class="strong" x="50" y="155">Global</text>
+  <text class="code" x="180" y="155">~/.gitconfig</text>
+  <text class="code" x="400" y="155">--global</text>
+  <text x="50" y="179">Your user, in every repository: name, email, defaults</text>
+  <rect class="ask" x="30" y="220" width="560" height="70" rx="8"/>
+  <text class="strong" x="50" y="250">Local</text>
+  <text class="code" x="180" y="250">.git/config</text>
+  <text class="code" x="400" y="250">--local</text>
+  <text x="50" y="274">One repository only</text>
+  <path class="line" d="M640 40 L640 280" marker-end="url(#arrow)"/>
+  <text class="label" x="655" y="150">more</text>
+  <text class="label" x="655" y="168">specific</text>
+  <text class="label" x="655" y="186">wins</text>
+  <text class="label" x="30" y="318">Git reads all three. When two levels set the same value, the lower one here wins.</text>
+</svg>

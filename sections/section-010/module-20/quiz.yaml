@@ -1,0 +1,199 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats130-010-02
+course_id: ATS130
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Install Git And Set It Up
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats130-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check that Git is installed.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-git.md
+  prompt: Which command shows whether Git is installed and which version it is?
+  options:
+  - id: a
+    text: '`git --version`'
+    explanation: Correct. It prints one line such as `git version 2.43.0`.
+  - id: b
+    text: '`git status`'
+    explanation: That shows the state of a repository, not the installed version.
+  - id: c
+    text: '`git init --version`'
+    explanation: '`git init` creates a repository; it has no version option.'
+  - id: d
+    text: '`git config --list`'
+    explanation: That lists settings. It does not show the version.
+  correct_option: a
+  explanation: '`git --version` asks the Git program for its version. If Git is missing, the shell answers
+    `command not found` instead.'
+- id: ats130-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why Git needs an identity before it commits.
+  source_readings:
+  - sections/section-010/module-20/course-020-tell-git-who-you-are.md
+  prompt: On a new computer, `git commit` stops with "Author identity unknown". What is missing?
+  options:
+  - id: a
+    text: A remote repository to send the commit to.
+    explanation: A commit is saved locally. Git needs no remote to commit.
+  - id: b
+    text: The settings `user.name` and `user.email`.
+    explanation: Correct. Git writes both into every commit as the author and refuses to guess them.
+  - id: c
+    text: The setting `init.defaultBranch`.
+    explanation: That only names the first branch of new repositories. Commits work without it.
+  - id: d
+    text: The setting `core.editor`.
+    explanation: With `-m`, Git needs no editor. The error is about the author.
+  correct_option: b
+  explanation: Every commit records an author name and email address. Git takes them from `user.name`
+    and `user.email` and stops when either is missing.
+- id: ats130-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set the global identity with git config.
+  source_readings:
+  - sections/section-010/module-20/course-020-tell-git-who-you-are.md
+  prompt: Which command sets your name for every repository you work in?
+  options:
+  - id: a
+    text: '`git config user.name "Nova Reyes"`'
+    explanation: Without `--global`, the name is saved only in the current repository.
+  - id: b
+    text: '`git config --global user.name Nova Reyes`'
+    explanation: Without quotes, Git saves only `Nova`.
+  - id: c
+    text: '`git config --global user.name "Nova Reyes"`'
+    explanation: Correct. `--global` writes it to `~/.gitconfig`, and the quotes keep the full name.
+  - id: d
+    text: '`git config --global name "Nova Reyes"`'
+    explanation: A setting name needs a section and a key, such as `user.name`. Git rejects `name` alone.
+  correct_option: c
+  explanation: '`--global` writes the setting for your user account, and quotes keep a value with spaces
+    together.'
+- id: ats130-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Describe what changing the identity affects.
+  source_readings:
+  - sections/section-010/module-20/course-020-tell-git-who-you-are.md
+  prompt: You made three commits, then changed `user.name`. Which commits show the new name?
+  options:
+  - id: a
+    text: All commits in the repository.
+    explanation: Saved commits never change. The old commits keep the old name.
+  - id: b
+    text: Only the commits you make after the change.
+    explanation: Correct. Git copies the name into each commit when the commit is made.
+  - id: c
+    text: Only the last of the three commits.
+    explanation: Git does not update the last commit by itself.
+  - id: d
+    text: No commits until you run `git init` again.
+    explanation: The new value applies to the next commit at once.
+  correct_option: b
+  explanation: A commit stores the author it was made with and never changes. A new value applies to later
+    commits only.
+- id: ats130-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set the name of the first branch for new repositories.
+  source_readings:
+  - sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  prompt: What does `git config --global init.defaultBranch main` change?
+  options:
+  - id: a
+    text: It renames the current branch of every repository to `main`.
+    explanation: It never renames existing branches.
+  - id: b
+    text: It makes `git push` always send to `main`.
+    explanation: It has nothing to do with pushing.
+  - id: c
+    text: New repositories made with `git init` start on a branch named `main`.
+    explanation: Correct. Existing repositories keep their branch names.
+  - id: d
+    text: It deletes the branch `master`.
+    explanation: No branch is deleted.
+  correct_option: c
+  explanation: '`init.defaultBranch` is read only by `git init`, when it creates a new repository.'
+- id: ats130-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find which file a setting comes from.
+  source_readings:
+  - sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  prompt: Inside a repository, which command shows each setting together with the file it comes from?
+  options:
+  - id: a
+    text: '`git config --list --show-origin`'
+    explanation: Correct. Each line starts with the file, such as `file:/home/student/.gitconfig` or `file:.git/config`.
+  - id: b
+    text: '`git config --global --list`'
+    explanation: That lists only the global settings, without their file.
+  - id: c
+    text: '`git status --show-origin`'
+    explanation: '`git status` has no such option.'
+  - id: d
+    text: '`cat .git/config`'
+    explanation: That shows only the local file of this repository.
+  correct_option: a
+  explanation: '`--show-origin` adds the file name to every line of the list, so you see whether a setting
+    is system, global or local.'
+- id: ats130-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain which level wins when a setting appears twice.
+  source_readings:
+  - sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  prompt: '`user.email` is set in `~/.gitconfig` and also in `.git/config` of one repository. Which value
+    does a commit in that repository use?'
+  options:
+  - id: a
+    text: The value in `~/.gitconfig`, because global settings always win.
+    explanation: The more specific level wins, and local is more specific than global.
+  - id: b
+    text: The value in `.git/config`, because the local level wins over the global one.
+    explanation: Correct. Local beats global, and global beats system.
+  - id: c
+    text: Git stops and asks which one to use.
+    explanation: Git does not ask; it uses the most specific value.
+  - id: d
+    text: The value in `/etc/gitconfig`.
+    explanation: The system level has the lowest priority.
+  correct_option: b
+  explanation: Git reads system, then global, then local settings. The most specific level that sets a
+    value wins.
+- id: ats130-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove a wrong setting.
+  source_readings:
+  - sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  prompt: You saved the misspelled setting `user.nmae`. How do you remove it?
+  options:
+  - id: a
+    text: '`git config --global --unset user.nmae`'
+    explanation: Correct. `--unset` removes one setting from the file.
+  - id: b
+    text: '`git rm user.nmae`'
+    explanation: '`git rm` removes files from a repository, not settings.'
+  - id: c
+    text: '`git config --global user.nmae ""`'
+    explanation: That keeps the setting with an empty value.
+  - id: d
+    text: You cannot; Git rejected the wrong name anyway.
+    explanation: Git saves misspelled names without any error.
+  correct_option: a
+  explanation: Git does not check setting names, so a typo is saved silently. `--unset` removes it again.

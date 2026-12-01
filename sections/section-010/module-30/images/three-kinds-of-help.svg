@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Three kinds of built-in help</title>
+  <desc id="desc">Three boxes. git help log opens the full manual page with NAME, SYNOPSIS, DESCRIPTION and OPTIONS in the pager. git status -h prints a short option list in the terminal. git help -g lists the guides: tutorial, everyday and glossary.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="ok" x="20" y="30" width="250" height="220" rx="8"/>
+  <text class="code strong" x="145" y="58" text-anchor="middle">git help log</text>
+  <text x="145" y="82" text-anchor="middle">Full manual page</text>
+  <text class="code" x="50" y="114">NAME</text>
+  <text class="code" x="50" y="136">SYNOPSIS</text>
+  <text class="code" x="50" y="158">DESCRIPTION</text>
+  <text class="code" x="50" y="180">OPTIONS</text>
+  <text x="145" y="214" text-anchor="middle">opens in the pager</text>
+  <text x="145" y="236" text-anchor="middle"><tspan class="code">/</tspan> search, <tspan class="code">q</tspan> quit</text>
+  <rect class="box" x="285" y="30" width="250" height="220" rx="8"/>
+  <text class="code strong" x="410" y="58" text-anchor="middle">git status -h</text>
+  <text x="410" y="82" text-anchor="middle">Short option list</text>
+  <text class="code" x="310" y="114">-s, --short</text>
+  <text class="code" x="310" y="136">-b, --branch</text>
+  <text class="code" x="310" y="158">-v, --verbose</text>
+  <text class="code" x="310" y="180">...</text>
+  <text x="410" y="214" text-anchor="middle">prints in the terminal</text>
+  <text x="410" y="236" text-anchor="middle">one line per option</text>
+  <rect class="ask" x="550" y="30" width="250" height="220" rx="8"/>
+  <text class="code strong" x="675" y="58" text-anchor="middle">git help -g</text>
+  <text x="675" y="82" text-anchor="middle">Guides for ideas</text>
+  <text class="code" x="580" y="114">tutorial</text>
+  <text class="code" x="580" y="136">everyday</text>
+  <text class="code" x="580" y="158">glossary</text>
+  <text class="code" x="580" y="180">...</text>
+  <text x="675" y="214" text-anchor="middle">open one with</text>
+  <text class="code" x="675" y="236" text-anchor="middle">git help glossary</text>
+  <text class="label" x="20" y="285">All three come with Git, so they match the version you run.</text>
+</svg>

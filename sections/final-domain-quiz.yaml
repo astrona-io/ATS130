@@ -1,0 +1,238 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats130-final
+course_id: ATS130
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats130-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a commit.
+  source_readings:
+  - sections/section-010/module-10/course-010-snapshots-not-copies.md
+  prompt: What does one commit hold?
+  options:
+  - id: a
+    text: Only the lines that changed, with no author.
+    explanation: A commit records an author, a date and a message as well.
+  - id: b
+    text: A saved snapshot of the project, with an author, a date and a message.
+    explanation: Correct. Each commit records the state of the project at one moment.
+  - id: c
+    text: A copy of the project on a server.
+    explanation: That is a remote.
+  - id: d
+    text: A list of the settings Git uses.
+    explanation: Settings live in config files, not in commits.
+  correct_option: b
+  explanation: A commit is one saved snapshot of the whole project, together with who made it, when and
+    why.
+- id: ats130-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain distributed version control.
+  source_readings:
+  - sections/section-010/module-10/course-020-local-and-distributed.md
+  prompt: What makes Git a distributed version control system?
+  options:
+  - id: a
+    text: It can only run on a central server.
+    explanation: Git needs no server at all.
+  - id: b
+    text: It splits each file across several computers.
+    explanation: Every computer has whole files and the whole history.
+  - id: c
+    text: Every clone holds the full history, so people can work and commit without a server.
+    explanation: Correct. A clone is a complete repository.
+  - id: d
+    text: It sends every commit to every team member at once.
+    explanation: Nothing is sent until someone pushes or fetches.
+  correct_option: c
+  explanation: In a distributed system, each copy of the repository is complete, with every commit.
+- id: ats130-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell Git apart from a hosting service.
+  source_readings:
+  - sections/section-010/module-10/course-030-git-is-not-github.md
+  prompt: Which of these is a feature of a hosting service, not of Git itself?
+  options:
+  - id: a
+    text: Commits.
+    explanation: Commits are made by Git on your computer.
+  - id: b
+    text: Branches.
+    explanation: Branches are part of Git.
+  - id: c
+    text: Pull requests.
+    explanation: Correct. Pull requests are a website feature that hosting services add.
+  - id: d
+    text: The `.git` folder.
+    explanation: That is where Git keeps the history of a repository.
+  correct_option: c
+  explanation: Git is the program on each computer. A hosting service stores a repository and adds a website,
+    accounts and pull requests.
+- id: ats130-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why Git needs an identity before it commits.
+  source_readings:
+  - sections/section-010/module-20/course-020-tell-git-who-you-are.md
+  prompt: Which two settings must exist before Git makes a commit?
+  options:
+  - id: a
+    text: '`user.name` and `user.email`'
+    explanation: Correct. Git writes both into every commit as the author.
+  - id: b
+    text: '`init.defaultBranch` and `core.editor`'
+    explanation: Both are useful, but a commit works without them.
+  - id: c
+    text: '`user.name` and `core.editor`'
+    explanation: The email address is required too, and the editor is not.
+  - id: d
+    text: '`remote.origin.url` and `user.email`'
+    explanation: A commit needs no remote.
+  correct_option: a
+  explanation: Without a name and an email address, `git commit` stops with "Author identity unknown".
+- id: ats130-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set a global setting.
+  source_readings:
+  - sections/section-010/module-20/course-020-tell-git-who-you-are.md
+  prompt: What does `--global` in `git config --global user.email "nova@starfleet.example"` do?
+  options:
+  - id: a
+    text: It sends the email address to the hosting service.
+    explanation: The setting stays on your computer.
+  - id: b
+    text: It saves the setting in `~/.gitconfig`, so it applies to every repository of your user.
+    explanation: Correct. Without it, the setting is local to one repository.
+  - id: c
+    text: It applies the setting to every user of the computer.
+    explanation: That is `--system`.
+  - id: d
+    text: It changes the author of all existing commits.
+    explanation: Commits never change after they are saved.
+  correct_option: b
+  explanation: '`--global` writes to your user''s settings file, `~/.gitconfig`.'
+- id: ats130-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Set the name of the first branch for new repositories.
+  source_readings:
+  - sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  prompt: You set `init.defaultBranch` to `main`. An old repository is still on `master`. Why?
+  options:
+  - id: a
+    text: The setting needs a restart of the computer.
+    explanation: Settings apply at once.
+  - id: b
+    text: '`init.defaultBranch` must be written in lower case.'
+    explanation: The case of the key does not matter.
+  - id: c
+    text: The setting is used only by `git init` when it creates a new repository.
+    explanation: Correct. It never renames existing branches.
+  - id: d
+    text: Local settings always override it with `master`.
+    explanation: The old repository has no such local setting; it simply keeps its branch.
+  correct_option: c
+  explanation: '`init.defaultBranch` names the first branch of new repositories only.'
+- id: ats130-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: List settings with their source.
+  source_readings:
+  - sections/section-010/module-20/course-030-defaults-and-the-settings-file.md
+  prompt: In the output of `git config --list --show-origin`, a line starts with `file:.git/config`. What
+    does that tell you?
+  options:
+  - id: a
+    text: The setting comes from your global settings file.
+    explanation: That would show `file:/home/<user>/.gitconfig`.
+  - id: b
+    text: The setting is a local setting of the current repository.
+    explanation: Correct. `.git/config` belongs to one repository.
+  - id: c
+    text: The setting is wrong and Git ignores it.
+    explanation: Git uses it; local settings win over global ones.
+  - id: d
+    text: The setting comes from `/etc/gitconfig`.
+    explanation: System settings show that path.
+  correct_option: b
+  explanation: '`--show-origin` prints the file each setting comes from: system, global or local.'
+- id: ats130-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Open the full manual page of a command.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: How do you leave a manual page that `git help commit` opened?
+  options:
+  - id: a
+    text: Press Enter.
+    explanation: Enter moves one line down.
+  - id: b
+    text: Press Ctrl+C twice.
+    explanation: The pager does not stop that way; it waits for `q`.
+  - id: c
+    text: Close the terminal.
+    explanation: That works but loses your session. There is a key for it.
+  - id: d
+    text: Press `q`.
+    explanation: Correct. `q` quits the pager and returns to the prompt.
+  correct_option: d
+  explanation: Manual pages open in the pager `less`. `q` quits, `/` searches, Space moves on.
+- id: ats130-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Print the short option list of a command.
+  source_readings:
+  - sections/section-010/module-30/course-010-manual-pages-and-short-help.md
+  prompt: What does `git restore -h` print?
+  options:
+  - id: a
+    text: The full manual page of `git restore`.
+    explanation: That is `git help restore`.
+  - id: b
+    text: A short list of the options of `git restore`, straight to the terminal.
+    explanation: Correct. One line per option, no pager.
+  - id: c
+    text: The list of all Git commands.
+    explanation: That is `git help -a`.
+  - id: d
+    text: The concept guides.
+    explanation: That is `git help -g`.
+  correct_option: b
+  explanation: '`-h` gives a short option list; `git help <command>` gives the full page.'
+- id: ats130-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the right guide.
+  source_readings:
+  - sections/section-010/module-30/course-020-guides-for-ideas.md
+  prompt: You want a short list of the commands most people need, grouped by role. Which guide do you
+    open?
+  options:
+  - id: a
+    text: '`git help everyday`'
+    explanation: Correct. It lists a small set of commands for each kind of user.
+  - id: b
+    text: '`git help glossary`'
+    explanation: The glossary defines words, not commands by role.
+  - id: c
+    text: '`git help -a`'
+    explanation: That lists every command, not a short set.
+  - id: d
+    text: '`git help faq`'
+    explanation: The FAQ answers common questions, not a command list.
+  correct_option: a
+  explanation: '`git help everyday` lists the commands an individual developer, a team member and an integrator
+    need.'
